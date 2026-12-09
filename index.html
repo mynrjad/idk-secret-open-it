@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mt. Kulis · Above the Sea of Clouds</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Editorial Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F8F7F4',
+            surface: '#FFFFFF',
+            ink: '#1A1A1A',
+            stone: '#6B6E6C',
+            moss: '#4A5D4E',
+            hairline: '#E5E3DD',
+            fog: '#ECEAE4',
+            dawn: '#C89B6E'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #1A1A1A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom minimalist range slider for "Part the Clouds" */
+    input[type="range"].cloud-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    input[type="range"].cloud-slider::-webkit-slider-runnable-track {
+      height: 1px;
+      background: #D6D3CB;
+    }
+    input[type="range"].cloud-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #1A1A1A;
+      border: 2px solid #F8F7F4;
+      box-shadow: 0 0 0 1px #1A1A1A;
+      margin-top: -6.5px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    input[type="range"].cloud-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.2);
+      background: #4A5D4E;
+      box-shadow: 0 0 0 1px #4A5D4E;
+    }
+    input[type="range"].cloud-slider::-moz-range-track {
+      height: 1px;
+      background: #D6D3CB;
+    }
+    input[type="range"].cloud-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #1A1A1A;
+      border: 2px solid #F8F7F4;
+      box-shadow: 0 0 0 1px #1A1A1A;
+      transition: transform 0.2s ease;
+    }
+
+    /* Minimalist checklist state */
+    .gear-row input:checked + .gear-indicator {
+      background-color: #1A1A1A;
+      border-color: #1A1A1A;
+    }
+    .gear-row input:checked + .gear-indicator svg {
+      opacity: 1;
+    }
+    .gear-row input:checked ~ .gear-text {
+      color: #6B6E6C;
+      text-decoration: line-through;
+      text-decoration-color: #C7C4BC;
+    }
+
+    /* Subtle fade transition */
+    .fade-swap {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="selection:bg-moss/15 selection:text-ink">
+
+  <!-- Top Minimal Bar -->
+  <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 text-[11px] font-mono tracking-wider text-stone uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss"></span>
+        <span>14°35'N 121°21'E · TANAY, RIZAL</span>
+      </div>
+
+      <span class="text-[11px] font-mono tracking-wider text-stone uppercase">
+        JIA → JOSH
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 pb-28">
+
+    <!-- =================================================================== -->
+    <!-- 1. EDITORIAL HERO & INTERACTIVE CLOUD VEIL                          -->
+    <!-- =================================================================== -->
+    <section class="pt-14 sm:pt-20 pb-14 border-b border-hairline">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-stone uppercase tracking-widest mb-6">
+        <span>MT. KULIS · TANAY, RIZAL</span>
+        <span>Elev. ~620 MASL · Beginner Trail</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-tight leading-[1.08] text-ink">
+        <span id="display-to">Josh</span>, let’s go chase <br class="hidden sm:inline" />
+        <span class="italic text-moss">the sea of clouds.</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-stone font-normal max-w-xl leading-relaxed">
+        A formal summons from <span id="display-from" class="text-ink font-medium">Jia</span>: 
+        voluntary sleep deprivation for cold mountain air, questioning our life choices up a beginner trail, and sunrise above the clouds.
+      </p>
+
+      <!-- Key Metadata Strip -->
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-6 py-5 border-y border-hairline text-sm">
+        <div>
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-1">Date</span>
+          <span id="display-date" class="font-medium text-ink">January 2027 (Tentative)</span>
+        </div>
+        <div>
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-1">Pick-Up</span>
+          <span id="display-pickup" class="font-medium text-ink">03:00 AM · MOA (I guess)</span>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-1">Trailhead</span>
+          <span class="font-medium text-ink">Sitio Maysawa, Tanay</span>
+        </div>
+      </div>
+
+      <!-- Interactive "Part the Clouds" Ridge Canvas -->
+      <div class="mt-10">
+        <div class="relative rounded-2xl border border-hairline bg-surface overflow-hidden select-none">
+          
+          <!-- Top telemetry inside interactive frame -->
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-hairline/70 text-[11px] font-mono text-stone">
+            <span>RIDGE CONTOUR · MT. KULIS</span>
+            <span id="visibility-readout">CLOUD COVER: 65%</span>
+          </div>
+
+          <!-- Minimalist Line-Art SVG Scene -->
+          <div id="ridge-stage" class="relative h-64 sm:h-72 w-full overflow-hidden cursor-ew-resize">
+            <svg id="kulis-svg" class="w-full h-full" viewBox="0 0 800 300" preserveAspectRatio="none">
+              <defs>
+                <!-- Subtle dawn warmth behind the ridge -->
+                <radialGradient id="dawnGlow" cx="50%" cy="62%" r="48%">
+                  <stop offset="0%" stop-color="#C89B6E" stop-opacity="0.28" />
+                  <stop offset="60%" stop-color="#E5E3DD" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- Soft mist layer gradient -->
+                <linearGradient id="cloudMist" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F8F7F4" stop-opacity="0.96" />
+                  <stop offset="55%" stop-color="#ECEAE4" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#F8F7F4" stop-opacity="0.98" />
+                </linearGradient>
+              </defs>
+
+              <!-- Dawn Glow (Revealed as clouds part) -->
+              <rect id="dawn-rect" width="800" height="300" fill="url(#dawnGlow)" style="opacity: 0.35;" />
+
+              <!-- Rising Sun Disc -->
+              <circle id="sun-disc" cx="400" cy="175" r="34" fill="none" stroke="#C89B6E" stroke-width="1" stroke-dasharray="3 3" style="opacity: 0.35;" />
+              <circle id="sun-core" cx="400" cy="175" r="18" fill="#C89B6E" style="opacity: 0.15;" />
+
+              <!-- Distant Sierra Madre Contour Lines -->
+              <path d="M0 195 Q 140 155, 270 180 T 540 150 T 800 178" fill="none" stroke="#D2CFC7" stroke-width="1" />
+              <path d="M0 212 Q 190 165, 360 192 T 650 165 T 800 190" fill="none" stroke="#B8B5AC" stroke-width="1" />
+
+              <!-- Primary Mt. Kulis Ridge Silhouette Line -->
+              <path id="main-ridge-line" d="M0 245 L 130 215 L 250 188 L 365 142 L 425 154 L 535 128 L 645 176 L 800 218" 
+                    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" />
+
+              <!-- Subtle Topo Elevation Hash Lines -->
+              <path d="M275 196 Q 365 162, 435 170 T 575 156" fill="none" stroke="#4A5D4E" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.6" />
+              <path d="M210 216 Q 360 184, 460 190 T 625 182" fill="none" stroke="#4A5D4E" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.45" />
+
+              <!-- Summit & Noah's Ark Pin Markers -->
+              <g id="ridge-markers" style="opacity: 0.35; transition: opacity 0.2s ease;">
+                <circle cx="365" cy="142" r="3" fill="#4A5D4E" />
+                <text x="365" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A5D4E">SUMMIT 620M</text>
+                
+                <circle cx="535" cy="128" r="3" fill="#1A1A1A" />
+                <text x="535" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#1A1A1A">NOAH'S ARK</text>
+              </g>
+
+              <!-- Interactive Cloud Veil Layers (Part horizontally via slider/drag) -->
+              <g id="cloud-veil-left">
+                <path d="M-40 120 Q 180 105, 390 135 T 520 210 L -40 240 Z" fill="url(#cloudMist)" />
+                <path d="M-20 155 Q 190 140, 420 165" fill="none" stroke="#D8D5CD" stroke-width="1" />
+              </g>
+              <g id="cloud-veil-right">
+                <path d="M840 115 Q 610 100, 410 132 T 290 215 L 840 240 Z" fill="url(#cloudMist)" />
+                <path d="M820 150 Q 600 138, 380 162" fill="none" stroke="#D8D5CD" stroke-width="1" />
+              </g>
+
+              <!-- Ground Base -->
+              <rect x="0" y="245" width="800" height="55" fill="#F8F7F4" />
+              <line x1="0" y1="245" x2="800" y2="245" stroke="#E5E3DD" stroke-width="1" />
+            </svg>
+
+            <!-- Floating Whisper Quote when clouds are parted -->
+            <div id="cloud-reveal-caption" class="absolute bottom-3 left-5 right-5 flex items-center justify-between text-xs text-stone pointer-events-none transition-opacity duration-300 opacity-0">
+              <span class="font-serif italic text-base text-ink">“Cold air, good choco, and zero rush.”</span>
+              <span class="font-mono text-[10px] uppercase text-moss">Clear Horizon</span>
+            </div>
+          </div>
+
+          <!-- Slider Control Bar -->
+          <div class="px-5 py-4 bg-paper/60 border-t border-hairline flex items-center gap-4">
+            <label for="cloud-slider" class="font-mono text-[11px] uppercase tracking-wider text-stone shrink-0">
+              Part the Clouds
+            </label>
+            <input id="cloud-slider" type="range" min="0" max="100" value="35" class="cloud-slider w-full" aria-label="Part the clouds slider" />
+            <span id="slider-pct" class="font-mono text-[11px] text-ink w-9 text-right shrink-0">35%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Note Block -->
+      <blockquote class="mt-10 pl-5 border-l border-moss">
+        <p id="display-note" class="font-serif italic text-2xl sm:text-[26px] leading-relaxed text-ink">
+          “Hey Josh, I know waking up at 2 AM sounds like a scam, hear me out. Mt. Kulis is basically a spicy walk with a sea of clouds at the end, plus solid hot choco so we don't freeze. No hardcore cardio, maximum bragging rights, and we're back before your afternoon nap. Tentative January 2027, what do you say?”
+        </p>
+      </blockquote>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. INTERACTIVE MT. KULIS TRAIL WAYPOINTS                            -->
+    <!-- =================================================================== -->
+    <section class="py-14 border-b border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-moss block mb-1">The Game Plan</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">Four Stops Along the Ridge</h2>
+        </div>
+        <span class="font-mono text-xs text-stone">~2.5 hrs total · Zero rushing</span>
+      </div>
+
+      <!-- Waypoint Selector Tabs -->
+      <div role="tablist" aria-label="Mt. Kulis Trail Waypoints" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+        <button type="button" role="tab" aria-selected="true" data-wp="0"
+          class="wp-tab text-left p-3.5 rounded-xl border border-ink bg-surface transition-all cursor-pointer">
+          <span class="block font-mono text-[11px] text-moss">01 · 04:30 AM</span>
+          <span class="block font-medium text-sm text-ink mt-0.5 truncate">Sitio Maysawa</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-wp="1"
+          class="wp-tab text-left p-3.5 rounded-xl border border-hairline bg-transparent hover:bg-surface/60 transition-all cursor-pointer">
+          <span class="block font-mono text-[11px] text-stone">02 · 05:45 AM</span>
+          <span class="block font-medium text-sm text-stone mt-0.5 truncate">Sea of Clouds</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-wp="2"
+          class="wp-tab text-left p-3.5 rounded-xl border border-hairline bg-transparent hover:bg-surface/60 transition-all cursor-pointer">
+          <span class="block font-mono text-[11px] text-stone">03 · 07:00 AM</span>
+          <span class="block font-medium text-sm text-stone mt-0.5 truncate">Sambong Peak</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-wp="3"
+          class="wp-tab text-left p-3.5 rounded-xl border border-hairline bg-transparent hover:bg-surface/60 transition-all cursor-pointer">
+          <span class="block font-mono text-[11px] text-stone">04 · 08:15 AM</span>
+          <span class="block font-medium text-sm text-stone mt-0.5 truncate">Noah's Ark</span>
+        </button>
+      </div>
+
+      <!-- Active Waypoint Card + Live Elevation Profile -->
+      <div class="rounded-2xl border border-hairline bg-surface p-6 sm:p-8">
+        <!-- Minimalist Elevation Profile Line with Moving Dot -->
+        <div class="mb-6 pb-5 border-b border-hairline">
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-stone mb-2">
+            <span>Trail Elevation Profile</span>
+            <span id="wp-elev-tag" class="text-moss">420 MASL · JUMP-OFF</span>
+          </div>
+          <svg class="w-full h-12 overflow-visible" viewBox="0 0 600 48" preserveAspectRatio="none">
+            <!-- Base elevation path -->
+            <path d="M 10 42 Q 110 38, 195 14 Q 290 22, 395 10 Q 500 18, 590 12" 
+                  fill="none" stroke="#E5E3DD" stroke-width="1.5" />
+            <!-- Active progress segment -->
+            <path id="wp-progress-path" d="M 10 42" 
+                  fill="none" stroke="#4A5D4E" stroke-width="1.75" />
+            <!-- Waypoint Nodes -->
+            <circle cx="10" cy="42" r="3" fill="#E5E3DD" />
+            <circle cx="195" cy="14" r="3" fill="#E5E3DD" />
+            <circle cx="395" cy="10" r="3" fill="#E5E3DD" />
+            <circle cx="590" cy="12" r="3" fill="#E5E3DD" />
+            <!-- Active Highlight Node -->
+            <circle id="wp-active-dot" cx="10" cy="42" r="5" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2" 
+                    style="transition: cx 0.35s cubic-bezier(0.22, 1, 0.36, 1), cy 0.35s cubic-bezier(0.22, 1, 0.36, 1);" />
+          </svg>
+        </div>
+
+        <!-- Waypoint Details -->
+        <div id="wp-content" class="fade-swap">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 id="wp-title" class="font-serif text-2xl sm:text-3xl text-ink">Sitio Maysawa Jump-off</h3>
+            <span id="wp-time" class="font-mono text-xs text-stone">04:30 AM · Early Start</span>
+          </div>
+          <p id="wp-desc" class="mt-3 text-sm sm:text-base text-stone leading-relaxed">
+            Meet at the registration area in Tanay, grab a quick coffee, and start the easy walk while it’s still dark and chilly.
+          </p>
+          <div class="mt-5 pt-4 border-t border-hairline/70 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-stone">
+            <span id="wp-pace">PACE: Easy & conversational</span>
+            <span id="wp-highlight">VIBE: Crisp morning breeze</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. MINIMALIST GEAR CHECKLIST                                        -->
+    <!-- =================================================================== -->
+    <section class="py-14 border-b border-hairline">
+      <div class="flex items-baseline justify-between mb-6">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-moss block mb-1">Pack Light</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">What to Bring</h2>
+        </div>
+        <span class="font-mono text-xs text-stone">
+          <span id="gear-checked-count">1</span> / <span id="gear-total-count">5</span> ready
+        </span>
+      </div>
+
+      <div class="divide-y divide-hairline border-y border-hairline">
+        <!-- Item 1 -->
+        <label class="gear-row flex items-center justify-between py-4 cursor-pointer select-none group">
+          <div class="flex items-center gap-4">
+            <input type="checkbox" class="sr-only gear-checkbox" checked>
+            <span class="gear-indicator w-4 h-4 rounded-[4px] border border-ink/40 flex items-center justify-center transition-colors shrink-0">
+              <svg class="w-3 h-3 text-white opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="gear-text text-sm sm:text-base text-ink transition-colors">Headlamp or phone flashlight (so nobody trips at 4:30 AM)</span>
+          </div>
+          <span class="font-mono text-[11px] text-stone hidden sm:inline">SURVIVAL</span>
+        </label>
+
+        <!-- Item 2 -->
+        <label class="gear-row flex items-center justify-between py-4 cursor-pointer select-none group">
+          <div class="flex items-center gap-4">
+            <input type="checkbox" class="sr-only gear-checkbox">
+            <span class="gear-indicator w-4 h-4 rounded-[4px] border border-ink/40 flex items-center justify-center transition-colors shrink-0">
+              <svg class="w-3 h-3 text-white opacity-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="gear-text text-sm sm:text-base text-ink transition-colors">Jacket or hoodie (Tanay thinks it's Baguio at dawn)</span>
+          </div>
+          <span class="font-mono text-[11px] text-stone hidden sm:inline">WARMTH</span>
+        </label>
+
+        <!-- Item 3 -->
+        <label class="gear-row flex items-center justify-between py-4 cursor-pointer select-none group">
+          <div class="flex items-center gap-4">
+            <input type="checkbox" class="sr-only gear-checkbox">
+            <span class="gear-indicator w-4 h-4 rounded-[4px] border border-ink/40 flex items-center justify-center transition-colors shrink-0">
+              <svg class="w-3 h-3 text-white opacity-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="gear-text text-sm sm:text-base text-ink transition-colors">Shoes with actual grip (please retire the smooth sneakers)</span>
+          </div>
+          <span class="font-mono text-[11px] text-stone hidden sm:inline">TRACTION</span>
+        </label>
+
+        <!-- Item 4 -->
+        <label class="gear-row flex items-center justify-between py-4 cursor-pointer select-none group">
+          <div class="flex items-center gap-4">
+            <input type="checkbox" class="sr-only gear-checkbox">
+            <span class="gear-indicator w-4 h-4 rounded-[4px] border border-ink/40 flex items-center justify-center transition-colors shrink-0">
+              <svg class="w-3 h-3 text-white opacity-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="gear-text text-sm sm:text-base text-ink transition-colors">1 to 2L water & snacks (emergency bribery for steep parts)</span>
+          </div>
+          <span class="font-mono text-[11px] text-stone hidden sm:inline">FUEL</span>
+        </label>
+
+        <!-- Item 5 -->
+        <label class="gear-row flex items-center justify-between py-4 cursor-pointer select-none group">
+          <div class="flex items-center gap-4">
+            <input type="checkbox" class="sr-only gear-checkbox">
+            <span class="gear-indicator w-4 h-4 rounded-[4px] border border-ink/40 flex items-center justify-center transition-colors shrink-0">
+              <svg class="w-3 h-3 text-white opacity-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="gear-text text-sm sm:text-base text-ink transition-colors">Extra shirt so we look presentable at bulalo</span>
+          </div>
+          <span class="font-mono text-[11px] text-moss hidden sm:inline">POST-HIKE</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. MINIMALIST RSVP & TANAY POST-HIKE BREAKFAST                      -->
+    <!-- =================================================================== -->
+    <section class="pt-14">
+      <div class="rounded-2xl border border-hairline bg-surface p-7 sm:p-10">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-moss block mb-2">RSVP & Bribery</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
+          Worth waking up early for?
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-stone">
+          Pick our post-hike reward along Marilaque so we have something to walk toward:
+        </p>
+
+        <!-- Post-Hike Food/Drink Selector -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-reward="Rich Hot Choco & Pan de Sal"
+            class="reward-btn text-left p-4 rounded-xl border border-ink bg-paper/60 transition-all cursor-pointer">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-moss mb-1">Option 01</span>
+            <span class="block text-sm font-medium text-ink">Rich Hot Choco & Pan de Sal</span>
+          </button>
+
+          <button type="button" data-reward="Steaming Bulalo in Tanay"
+            class="reward-btn text-left p-4 rounded-xl border border-hairline bg-surface hover:border-ink/30 transition-all cursor-pointer">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-stone mb-1">Option 02</span>
+            <span class="block text-sm font-medium text-stone">Steaming Bulalo in Tanay</span>
+          </button>
+
+          <button type="button" data-reward="Iced Choco & Pastries"
+            class="reward-btn text-left p-4 rounded-xl border border-hairline bg-surface hover:border-ink/30 transition-all cursor-pointer">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-stone mb-1">Option 03</span>
+            <span class="block text-sm font-medium text-stone">Iced Choco & Pastries</span>
+          </button>
+        </div>
+
+        <!-- Action Controls -->
+        <div id="rsvp-actions" class="mt-8 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="rsvp-accept-btn" type="button"
+              class="px-6 py-3 rounded-full bg-ink text-surface hover:bg-moss transition-colors text-sm font-medium cursor-pointer">
+              Fine, I’m in
+            </button>
+            <button id="rsvp-check-btn" type="button"
+              class="px-4 py-3 rounded-full border border-hairline text-stone hover:text-ink hover:border-ink/30 transition-colors text-sm cursor-pointer">
+              Wait, 3 AM?!
+            </button>
+          </div>
+          <span id="nudge-line" class="hidden text-xs font-mono text-moss"></span>
+        </div>
+
+        <!-- Confirmed State -->
+        <div id="rsvp-confirmed" class="hidden mt-8 pt-6 border-t border-hairline">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-serif italic text-2xl text-ink">Locked in. Don't oversleep.</p>
+              <p id="rsvp-confirm-detail" class="text-xs sm:text-sm text-stone mt-1">
+                Noted: Rich Hot Choco & Pan de Sal after our hike on January 2027 (Tentative).
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="copy-note-btn" type="button"
+                class="px-4 py-2.5 rounded-full bg-paper border border-ink/20 hover:border-ink text-xs font-mono uppercase tracking-wider text-ink transition-colors cursor-pointer">
+                Copy Reply
+              </button>
+              <button id="edit-rsvp-btn" type="button"
+                class="px-3 py-2.5 text-xs font-mono text-stone hover:text-ink cursor-pointer">
+                Change
+              </button>
+            </div>
+          </div>
+          <p id="copy-status" class="hidden mt-3 font-mono text-[11px] text-moss">
+            Copied, ready to send back to Jia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-hairline py-8 px-6">
+    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-stone">
+      <span>MT. KULIS · SITIO MAYSAWA, TANAY, RIZAL</span>
+      <span>SIERRA MADRE · PHILIPPINES</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------------------
+      // 1. INVITATION STATE
+      // -------------------------------------------------------------------
+      const state = {
+        to: 'Josh',
+        from: 'Jia',
+        date: 'January 2027 (Tentative)',
+        pickup: '03:00 AM · MOA (I guess)',
+        reward: 'Rich Hot Choco & Pan de Sal'
+      };
+
+      // -------------------------------------------------------------------
+      // 2. INTERACTIVE "PART THE CLOUDS" RIDGE REVEAL
+      // -------------------------------------------------------------------
+      const cloudSlider = document.getElementById('cloud-slider');
+      const sliderPct = document.getElementById('slider-pct');
+      const visibilityReadout = document.getElementById('visibility-readout');
+      const cloudLeft = document.getElementById('cloud-veil-left');
+      const cloudRight = document.getElementById('cloud-veil-right');
+      const dawnRect = document.getElementById('dawn-rect');
+      const sunDisc = document.getElementById('sun-disc');
+      const sunCore = document.getElementById('sun-core');
+      const ridgeMarkers = document.getElementById('ridge-markers');
+      const revealCaption = document.getElementById('cloud-reveal-caption');
+      const ridgeStage = document.getElementById('ridge-stage');
+
+      function updateCloudVeil(val) {
+        const pct = Number(val);
+        sliderPct.textContent = `${pct}%`;
+        const cover = Math.max(0, 100 - pct);
+        visibilityReadout.textContent = pct >= 85 ? 'SEA OF CLOUDS · CLEAR' : `CLOUD COVER: ${cover}%`;
+
+        // Part the two mist layers outward and fade smoothly
+        const shift = (pct / 100) * 320;
+        const cloudOpacity = Math.max(0.08, 1 - (pct / 100) * 0.88);
+        cloudLeft.style.transform = `translateX(${-shift}px)`;
+        cloudLeft.style.opacity = cloudOpacity;
+        cloudRight.style.transform = `translateX(${shift}px)`;
+        cloudRight.style.opacity = cloudOpacity;
+
+        // Reveal dawn glow, rising sun, and summit markers
+        const clarity = pct / 100;
+        dawnRect.style.opacity = (0.15 + clarity * 0.85).toFixed(2);
+        sunDisc.style.opacity = (0.15 + clarity * 0.85).toFixed(2);
+        sunCore.style.opacity = (0.05 + clarity * 0.35).toFixed(2);
+        sunDisc.setAttribute('cy', 190 - clarity * 28);
+        sunCore.setAttribute('cy', 190 - clarity * 28);
+        ridgeMarkers.style.opacity = (0.2 + clarity * 0.8).toFixed(2);
+
+        if (pct >= 75) {
+          revealCaption.classList.remove('opacity-0');
+          revealCaption.classList.add('opacity-100');
+        } else {
+          revealCaption.classList.add('opacity-0');
+          revealCaption.classList.remove('opacity-100');
+        }
+      }
+
+      cloudSlider.addEventListener('input', (e) => updateCloudVeil(e.target.value));
+
+      // Allow horizontal drag/scrub directly on the ridge SVG stage
+      let isDraggingRidge = false;
+      function scrubRidgeFromClientX(clientX) {
+        const rect = ridgeStage.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const val = Math.round(ratio * 100);
+        cloudSlider.value = val;
+        updateCloudVeil(val);
+      }
+
+      ridgeStage.addEventListener('mousedown', (e) => {
+        isDraggingRidge = true;
+        scrubRidgeFromClientX(e.clientX);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (isDraggingRidge) scrubRidgeFromClientX(e.clientX);
+      });
+      window.addEventListener('mouseup', () => {
+        isDraggingRidge = false;
+      });
+
+      ridgeStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) scrubRidgeFromClientX(e.touches[0].clientX);
+      }, { passive: true });
+      ridgeStage.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) scrubRidgeFromClientX(e.touches[0].clientX);
+      }, { passive: true });
+
+      updateCloudVeil(35);
+
+      // -------------------------------------------------------------------
+      // 3. MT. KULIS TRAIL WAYPOINTS INTERACTION
+      // -------------------------------------------------------------------
+      const waypoints = [
+        {
+          title: 'Sitio Maysawa Jump-off',
+          time: '04:30 AM · Half-Asleep Start',
+          elev: '420 MASL · JUMP-OFF',
+          desc: 'Meet at the registration area in Tanay, sip a warm choco drink while questioning our sleep schedule, and start the walk in the dark.',
+          pace: 'PACE: Slow & half-awake',
+          highlight: 'VIBE: Aircon weather outside',
+          cx: 10,
+          cy: 42,
+          progressPath: 'M 10 42'
+        },
+        {
+          title: 'Summit & Sea of Clouds',
+          time: '05:45 AM · Main Event',
+          elev: '620 MASL · SUMMIT RIDGE',
+          desc: 'Reach the ridge right before sunrise. Assuming the clouds cooperate, we get the whole sea of clouds view without climbing Mt. Pulag.',
+          pace: 'PACE: Unhurried sunrise break',
+          highlight: 'VIBE: Worth the 3 AM alarm',
+          cx: 195,
+          cy: 14,
+          progressPath: 'M 10 42 Q 110 38, 195 14'
+        },
+        {
+          title: 'Sambong Peak & Spider Web',
+          time: '07:00 AM · Victory Lap',
+          elev: '635 MASL · SAMBONG PEAK',
+          desc: 'Easy walk along the ridge to the Spider Web viewpoint and old A-houses once the sun actually warms up our fingers.',
+          pace: 'PACE: Casual stroll',
+          highlight: 'VIBE: Zero rushing, plenty of photos',
+          cx: 395,
+          cy: 10,
+          progressPath: 'M 10 42 Q 110 38, 195 14 Q 290 22, 395 10'
+        },
+        {
+          title: 'Noah’s Ark Overlook',
+          time: '08:15 AM · Last Stop',
+          elev: '610 MASL · WOODEN BOW',
+          desc: 'Final photo op on the giant wooden boat on a mountain before heading down to claim our post-hike food.',
+          pace: 'PACE: Gravity-assisted descent',
+          highlight: 'NEXT: Food & hot choco',
+          cx: 590,
+          cy: 12,
+          progressPath: 'M 10 42 Q 110 38, 195 14 Q 290 22, 395 10 Q 500 18, 590 12'
+        }
+      ];
+
+      const wpTabs = document.querySelectorAll('.wp-tab');
+      const wpContent = document.getElementById('wp-content');
+      const wpActiveDot = document.getElementById('wp-active-dot');
+      const wpProgressPath = document.getElementById('wp-progress-path');
+
+      wpTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.getAttribute('data-wp'));
+          const data = waypoints[idx];
+
+          // Update Tab Styles
+          wpTabs.forEach((t, i) => {
+            const spans = t.querySelectorAll('span');
+            if (i === idx) {
+              t.setAttribute('aria-selected', 'true');
+              t.classList.remove('border-hairline', 'bg-transparent');
+              t.classList.add('border-ink', 'bg-surface');
+              spans[0].classList.remove('text-stone');
+              spans[0].classList.add('text-moss');
+              spans[1].classList.remove('text-stone');
+              spans[1].classList.add('text-ink');
+            } else {
+              t.setAttribute('aria-selected', 'false');
+              t.classList.add('border-hairline', 'bg-transparent');
+              t.classList.remove('border-ink', 'bg-surface');
+              spans[0].classList.add('text-stone');
+              spans[0].classList.remove('text-moss');
+              spans[1].classList.add('text-stone');
+              spans[1].classList.remove('text-ink');
+            }
+          });
+
+          // Animate elevation marker
+          wpActiveDot.setAttribute('cx', data.cx);
+          wpActiveDot.setAttribute('cy', data.cy);
+          wpProgressPath.setAttribute('d', data.progressPath);
+          document.getElementById('wp-elev-tag').textContent = data.elev;
+
+          // Subtle content swap
+          wpContent.style.opacity = '0';
+          setTimeout(() => {
+            document.getElementById('wp-title').textContent = data.title;
+            document.getElementById('wp-time').textContent = data.time;
+            document.getElementById('wp-desc').textContent = data.desc;
+            document.getElementById('wp-pace').textContent = data.pace;
+            document.getElementById('wp-highlight').textContent = data.highlight;
+            wpContent.style.opacity = '1';
+          }, 140);
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 4. GEAR CHECKLIST COUNTER
+      // -------------------------------------------------------------------
+      const gearCheckboxes = document.querySelectorAll('.gear-checkbox');
+      const gearCheckedCount = document.getElementById('gear-checked-count');
+      document.getElementById('gear-total-count').textContent = gearCheckboxes.length;
+
+      function updateGearCount() {
+        let count = 0;
+        gearCheckboxes.forEach(cb => { if (cb.checked) count++; });
+        gearCheckedCount.textContent = count;
+      }
+      gearCheckboxes.forEach(cb => cb.addEventListener('change', updateGearCount));
+      updateGearCount();
+
+      // -------------------------------------------------------------------
+      // 5. RSVP & TANAY POST-HIKE REWARD
+      // -------------------------------------------------------------------
+      const rewardBtns = document.querySelectorAll('.reward-btn');
+      rewardBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          rewardBtns.forEach(b => {
+            const spans = b.querySelectorAll('span');
+            b.classList.remove('border-ink', 'bg-paper/60');
+            b.classList.add('border-hairline', 'bg-surface');
+            spans[0].classList.remove('text-moss');
+            spans[0].classList.add('text-stone');
+            spans[1].classList.remove('text-ink');
+            spans[1].classList.add('text-stone');
+          });
+
+          const activeSpans = btn.querySelectorAll('span');
+          btn.classList.remove('border-hairline', 'bg-surface');
+          btn.classList.add('border-ink', 'bg-paper/60');
+          activeSpans[0].classList.remove('text-stone');
+          activeSpans[0].classList.add('text-moss');
+          activeSpans[1].classList.remove('text-stone');
+          activeSpans[1].classList.add('text-ink');
+
+          state.reward = btn.getAttribute('data-reward');
+        });
+      });
+
+      const acceptBtn = document.getElementById('rsvp-accept-btn');
+      const checkBtn = document.getElementById('rsvp-check-btn');
+      const nudgeLine = document.getElementById('nudge-line');
+      const rsvpActions = document.getElementById('rsvp-actions');
+      const rsvpConfirmed = document.getElementById('rsvp-confirmed');
+      const rsvpConfirmDetail = document.getElementById('rsvp-confirm-detail');
+      const editRsvpBtn = document.getElementById('edit-rsvp-btn');
+      const copyNoteBtn = document.getElementById('copy-note-btn');
+      const copyStatus = document.getElementById('copy-status');
+
+      const minimalNudges = [
+        'You can sleep in the car from MOA to Tanay, promise.',
+        'Good hot choco is guaranteed, zero cardio shaming.',
+        'We’ll be back in Manila before your afternoon nap.'
+      ];
+      let nudgeIdx = 0;
+
+      checkBtn.addEventListener('click', () => {
+        nudgeLine.textContent = minimalNudges[nudgeIdx % minimalNudges.length];
+        nudgeLine.classList.remove('hidden');
+        nudgeIdx++;
+      });
+
+      acceptBtn.addEventListener('click', () => {
+        rsvpActions.classList.add('hidden');
+        rsvpConfirmed.classList.remove('hidden');
+        rsvpConfirmDetail.textContent = `Noted: ${state.reward} after our hike on ${state.date}.`;
+      });
+
+      editRsvpBtn.addEventListener('click', () => {
+        rsvpConfirmed.classList.add('hidden');
+        rsvpActions.classList.remove('hidden');
+        copyStatus.classList.add('hidden');
+      });
+
+      function safeCopy(text, inputEl, callback) {
+        if (inputEl) {
+          inputEl.select();
+          inputEl.setSelectionRange(0, 99999);
+        }
+        try {
+          document.execCommand('copy');
+          if (callback) callback();
+        } catch (err) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(callback);
+          }
+        }
+      }
+
+      copyNoteBtn.addEventListener('click', () => {
+        const reply = `Hey ${state.from}! Fine, I'm in for Mt. Kulis on ${state.date} (pick-up at ${state.pickup}). Only going for the ${state.reward} after!`;
+        const temp = document.createElement('textarea');
+        temp.value = reply;
+        document.body.appendChild(temp);
+        safeCopy(reply, temp, () => {
+          copyStatus.textContent = `Copied, ready to send back to ${state.from}.`;
+          copyStatus.classList.remove('hidden');
+          setTimeout(() => copyStatus.classList.add('hidden'), 3000);
+        });
+        document.body.removeChild(temp);
+      });
+    });
+  </script>
+</body>
+</html>
